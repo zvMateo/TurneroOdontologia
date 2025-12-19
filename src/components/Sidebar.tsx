@@ -35,7 +35,7 @@ export const Sidebar = memo(function Sidebar({
     <aside
       className={cn(
         "fixed left-0 top-0 h-screen bg-white border-r border-cal-gray-200 flex flex-col transition-all duration-300 z-50 shadow-sm",
-        collapsed ? "w-16" : "w-56"
+        collapsed ? "w-16" : "w-59"
       )}
     >
       <div className="flex items-center gap-3 px-4 py-5 border-b border-cal-gray-200">
@@ -44,7 +44,7 @@ export const Sidebar = memo(function Sidebar({
         </div>
         {!collapsed && (
           <span className="text-cal-gray-900 font-bold text-lg tracking-tight">
-            Dental<span className="text-cal-primary">Pro</span>
+            Dra.<span className="text-cal-primary">Gabriela García</span>
           </span>
         )}
         {onToggle && (
@@ -67,7 +67,7 @@ export const Sidebar = memo(function Sidebar({
 
       <nav className="flex-1 py-4 px-2 space-y-1">
         {navItems.map((item) => {
-          const isActive = item.active || location.pathname === item.path;
+          const isActive = location.pathname === item.path;
           return (
             <button
               key={item.path}

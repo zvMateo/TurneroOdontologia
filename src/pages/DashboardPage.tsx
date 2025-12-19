@@ -20,15 +20,6 @@ export function DashboardPage() {
 
   const handleDateSelect = (date: Date) => {
     setSelectedDate(date);
-    // Cambiar a vista diaria al hacer clic en una fecha
-    if (view !== "day") {
-      setView("day");
-    }
-  };
-
-  const handleAddAppointment = () => {
-    // Lógica para abrir el formulario de nuevo turno
-    console.log("Nuevo turno");
   };
 
   const renderView = () => {
@@ -70,11 +61,7 @@ export function DashboardPage() {
         <main className="flex-1 overflow-hidden flex">
           <div className="flex-1 overflow-auto p-6">{renderView()}</div>
 
-          <DaySidebar
-            selectedDate={selectedDate}
-            appointments={appointments}
-            onAddAppointment={handleAddAppointment}
-          />
+          <DaySidebar selectedDate={selectedDate} appointments={appointments} />
         </main>
       </div>
     </div>
