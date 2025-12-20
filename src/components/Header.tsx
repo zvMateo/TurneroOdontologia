@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Calendar, List, Grid } from "lucide-react";
+import { Calendar, List, Grid, LogOut, User } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { format } from "date-fns";
-import { es } from "date-fns/locale";
+import { useAuthStore } from "@/store/authStore";
+import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {
   view: "month" | "week" | "day";
@@ -10,37 +10,16 @@ interface HeaderProps {
 }
 
 export function Header({ view, setView }: HeaderProps) {
+  const { user, logout } = useAuthStore();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login");
+  };
   return (
     <header className="bg-white border-b border-cal-gray-200 shadow-sm">
       <div className="px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 hover:bg-cal-gray-100"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 hover:bg-cal-gray-100"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="outline"
-              className="h-8 border-cal-gray-300 hover:bg-cal-gray-50"
-            >
-              Hoy
-            </Button>
-          </div>
-          <h2 className="text-xl font-semibold text-cal-gray-900">
-            {format(new Date(), "MMMM yyyy", { locale: es })}
-          </h2>
-        </div>
-
         <div className="flex items-center gap-2">
           <Button
             variant={view === "day" ? "default" : "outline"}
@@ -80,6 +59,21 @@ export function Header({ view, setView }: HeaderProps) {
             )}
           >
             <Calendar className="h-4 w-4" />
+          </Button>
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 text-sm text-cal-gray-700">
+            <User className="h-4 w-4" />
+            <span className="font-medium">{user?.login}</span>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleLogout}
+            className="flex items-center gap-2 border-cal-gray-300 hover:bg-red-50 hover:border-red-300 hover:text-red-700"
+          >
+            <LogOut className="h-4 w-4" />
+            Cerrar sesión
           </Button>
         </div>
       </div>
