@@ -8,7 +8,6 @@ import { useAppointmentStore } from "@/store/appointmentStore";
 
 export function DashboardPage() {
   const [selectedDate, setSelectedDate] = useState(new Date());
-  const [view, setView] = useState<"month">("month");
   const { fetchAppointments, appointments } = useAppointmentStore();
 
   // Cargar citas al cambiar la fecha
@@ -31,7 +30,6 @@ export function DashboardPage() {
             <MonthView
               selectedDate={selectedDate}
               onDateSelect={handleDateSelect}
-              view={view}
             />
           </div>
 
