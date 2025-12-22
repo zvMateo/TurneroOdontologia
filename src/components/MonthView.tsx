@@ -22,17 +22,13 @@ import type { Appointment } from "@/types";
 interface MonthViewProps {
   selectedDate: Date;
   onDateSelect: (date: Date) => void;
-  view?: "month" | "week" | "day";
-  onViewChange?: (view: "month" | "week" | "day") => void;
+  view?: "month";
+  onViewChange?: (view: "month") => void;
 }
 
 const WEEK_DAYS = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
-export function MonthView({
-  selectedDate,
-  onDateSelect,
-  onViewChange,
-}: MonthViewProps) {
+export function MonthView({ selectedDate, onDateSelect }: MonthViewProps) {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const appointments = useAppointmentStore((state) => state.appointments);
 
@@ -159,20 +155,6 @@ export function MonthView({
           </div>
         </div>
         <div className="flex gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => onViewChange?.("day")}
-          >
-            Día
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => onViewChange?.("week")}
-          >
-            Semana
-          </Button>
           <Button variant="default" size="sm" className="bg-primary/90">
             Mes
           </Button>
